@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TaskApi.Dtos;
 
 namespace TaskApi.Controllers
 {
@@ -23,11 +24,39 @@ namespace TaskApi.Controllers
 ];
 
         [HttpGet()]
-        public IEnumerable<TaskItem> GetTasks()
+        public IEnumerable<TaskItemDto> GetTasks()
         {
-            return tasks;
+
+            return tasks.Select(static task => new TaskItemDto
+            {
+                Id = task.Id,
+                Title = task.Title,
+                IsCompleted = task.IsCompleted,
+            });
 
         }
+
+        [HttpGet("{id:int}")]
+        public ActionResult<TaskItemDto> GetTaskById(int id)
+        {
+
+            var task = tasks.FirstOrDefault(task => task.Id == id);
+
+            if (task is null)
+            {
+                return NotFound();
+            }
+            var dto = new TaskItemDto
+            {
+                Id = task.Id,
+                Title = task.Title,
+                IsCompleted = task.IsCompleted
+            };
+            return Ok(dto);
+        }
+
+
+
         public class TaskItem
         {
             public int Id { get; set; }
