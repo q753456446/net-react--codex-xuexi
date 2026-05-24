@@ -20,8 +20,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | 创建 ASP.NET Core Web API 项目 | 已掌握 | 能运行项目并访问一个测试接口 | 项目能启动，测试接口可访问 | 已能启动项目并访问 /weatherforecast 返回 JSON |
 | 2 | 创建第一个 Controller | 已掌握 | 实现 `GET /api/tasks` 返回假数据 | Swagger 或 HTTP 请求能拿到列表 | 已实现 TasksController，并通过 /api/tasks 返回任务数组 |
-| 3 | 使用 DTO | 未开始 | 定义 `TaskItemDto`，接口只返回 DTO | 响应中不直接暴露 Entity |  |
-| 4 | 请求参数和路由参数 | 未开始 | 实现 `GET /api/tasks/{id}` | 存在返回数据，不存在返回合适状态码 |  |
+| 3 | 使用 DTO | 已掌握 | 定义 `TaskItemDto`，接口只返回 DTO | 响应中不直接暴露 Entity | 已能说明 TaskItem 是内部模型，API 对外返回 DTO |
+| 4 | 请求参数和路由参数 | 已掌握 | 实现 `GET /api/tasks/{id}` | 存在返回数据，不存在返回合适状态码 | 已实现路由参数详情接口，存在返回 200，不存在返回 404 |
 | 5 | 创建数据 | 未开始 | 实现 `POST /api/tasks`，先用内存列表模拟 | 能提交并返回新任务 |  |
 | 6 | 更新和删除 | 未开始 | 完成基础 CRUD 的 Controller 版本 | PUT 和 DELETE 行为正确 |  |
 
